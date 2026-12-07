@@ -19,6 +19,7 @@ var beast: CorruptedBeast
 var boss: Escuridao
 var camera: Camera2D
 var lanterns: Array = []
+var training_lantern: Lantern
 var wall_left: CollisionShape2D
 var wall_right: CollisionShape2D
 var walls_active: bool = false
@@ -54,9 +55,9 @@ func _ready() -> void:
 	boss.blocked_hit.connect(_on_boss_blocked)
 	state = State.EXPLORE
 	_update_hearts()
-	say("Árvore Atlas — a última luz da floresta.", 3.0)
-	say("Sexta e seu irmão Chip viviam em paz... até esta noite.", 3.2)
-	say("Chip: — Sexta! Vamos treinar? Hoje eu ganho de você!", 3.0)
+	say("Chip: — De novo! Dessa vez eu ganho!", 2.0)
+	say("Sexta: — Você sempre fala isso, Chip.", 2.0)
+	say("Chip: — E um dia vai ser verdade!", 2.0)
 
 # ---------------------------------------------------------------- construção
 
@@ -137,6 +138,20 @@ func _build_world() -> void:
 		lan.position = Vector2(lx, GROUND_TOP)
 		add_child(lan)
 		lanterns.append(lan)
+		if lx == 520.0:
+			training_lantern = lan
+			lan.set_lit(false)
+			var target := Area2D.new()
+			target.collision_layer = 0
+			target.collision_mask = 2
+			var hitbox := CollisionShape2D.new()
+			var circle := CircleShape2D.new()
+			circle.radius = 17
+			hitbox.shape = circle
+			hitbox.position = Vector2(12, -48)
+			target.add_child(hitbox)
+			lan.add_child(target)
+			target.area_entered.connect(_on_training_hit)
 	# Chip, parado perto de casa.
 	chip = Chip.new()
 	chip.position = Vector2(330, GROUND_TOP)
@@ -323,7 +338,7 @@ func _process(delta: float) -> void:
 	_update_tutorial()
 	match state:
 		State.EXPLORE:
-			if player.global_position.x > 620.0:
+			if training_lantern.lit and player.global_position.x > 620.0:
 				_start_beast()
 		State.DARKNESS:
 			darkness_timer -= delta
@@ -357,6 +372,11 @@ func add_shake(amount: float) -> void:
 
 # ---------------------------------------------------------------- estados
 
+func _on_training_hit(area: Area2D) -> void:
+	if state == State.EXPLORE and not training_lantern.lit and area is WindSlash:
+		training_lantern.set_lit(true)
+		say("Sexta: — Viu? A luz obedece a quem protege ela.", 2.5)
+
 func _start_beast() -> void:
 	if state != State.EXPLORE:
 		return
@@ -378,7 +398,15 @@ func _on_beast_defeated() -> void:
 	wall_left.set_deferred("disabled", true)
 	wall_right.set_deferred("disabled", true)
 	add_shake(4.0)
-	say("A luz dele voltou para a Atlas...", 2.4)
+	var ember := Polygon2D.new()
+	ember.polygon = PackedVector2Array([Vector2(0,-7),Vector2(4,0),Vector2(0,5),Vector2(-4,0)])
+	ember.color = Color("#ffd486")
+	add_child(ember)
+	ember.position = beast.position + Vector2.UP * 32
+	var flight := create_tween()
+	flight.tween_property(ember, "position", ember.position + Vector2(180,-680), 1.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	flight.tween_callback(ember.queue_free)
+	say("Sexta: — Uma brasa… Para onde ela foi?", 2.4)
 	say("...mas o céu está escurecendo.", 2.2)
 
 func _darken_world() -> void:
@@ -492,6 +520,8 @@ func _update_tutorial() -> void:
 		State.EXPLORE:
 			if player.global_position.x < 300.0:
 				tutorial_label.text = "A / D ou ← →  •  Analógico / D-Pad — Andar"
+			elif not training_lantern.lit:
+				tutorial_label.text = "Acerte a lanterna apagada perto de Chip • J / clique ou X / RT"
 			elif player.global_position.x < 620.0:
 				tutorial_label.text = "Espaço / A — Pular (aperte 2x para o pulo duplo)"
 			else:

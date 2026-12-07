@@ -10,7 +10,7 @@ var traveled: float = 0.0
 var time: float = 0.0
 
 func _ready() -> void:
-	collision_layer = 0
+	collision_layer = 2
 	collision_mask = 1
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()

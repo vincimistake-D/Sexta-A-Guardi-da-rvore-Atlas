@@ -61,7 +61,7 @@ diretamente.
 
 1. **Casa na Atlas (pacífica):** a Sexta começa em casa, o Chip está parado
    perto dela, e o tutorial ensina a andar, o pulo duplo (nas plataformas
-   flutuantes) e o ataque.
+   flutuantes) e o ataque. Acerte a lanterna apagada perto de Chip com o Corte de Vento e siga para a direita.
 2. **Lobo Corrompido — ele luta de verdade:** um animal da Atlas
    transformado pela Escuridão. Ele **persegue** a Sexta, **telegrafa**
    a investida (abaixa e os olhos brilham, com "!" acima dele), **investe**,
@@ -71,7 +71,7 @@ diretamente.
    investida. Para vencer é preciso usar o pulo duplo para desviar e o
    Corte de Vento para acertar de longe — não basta apertar atacar parado.
    Se a Sexta cair, a Atlas a ergue de novo no começo da arena.
-   Quando ele é derrotado, a luz dele volta para a Atlas.
+   Quando ele é derrotado, uma brasa sobe e desaparece de vista.
 3. **Chegada da Escuridão:** o céu escurece, as lanternas douradas apagam,
    e ele aparece flutuando. A barra de chefe dele mostra "ESCURIDÃO — ???".
 4. **Primeiro combate (impossível de vencer):** dá para atacar, mas ele
